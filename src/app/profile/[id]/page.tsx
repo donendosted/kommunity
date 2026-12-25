@@ -6,7 +6,6 @@ import { Comment } from "@/models/Comment";
 import { ForumHeader } from "@/components/forum-header";
 import { PostCard } from "@/components/post-card";
 import { ProfileEditor } from "@/components/profile-editor";
-export const instant = false;
 export default async function Profile({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   await connectDB();

@@ -15,7 +15,6 @@ type FeedPost = {
   commentCount: number;
   images?: { url: string }[];
 };
-export const instant = false;
 export default async function Forum({
   searchParams,
 }: {

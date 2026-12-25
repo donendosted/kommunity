@@ -7,7 +7,6 @@ import { ForumHeader } from "@/components/forum-header";
 import { VoteButtons } from "@/components/vote-buttons";
 import { Comments } from "@/components/comments";
 import { DeletePost } from "@/components/delete-post";
-export const instant = false;
 export default async function PostPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   await connectDB();
