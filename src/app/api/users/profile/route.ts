@@ -21,14 +21,10 @@ export async function PATCH(req: NextRequest) {
     );
   await connectDB();
   const clerk = await currentUser();
-  try {
-    const user = await User.findOneAndUpdate(
-      { clerkId: userId },
-      { username, avatar: clerk?.imageUrl },
-      { upsert: true, new: true, setDefaultsOnInsert: true },
-    );
-    return NextResponse.json({ user });
-  } catch {
-    return NextResponse.json({ error: "That username is already taken" }, { status: 409 });
-  }
+  const user = await User.findOneAndUpdate(
+    { clerkId: userId },
+    { username, avatar: clerk?.imageUrl },
+    { upsert: true, new: true, setDefaultsOnInsert: true },
+  );
+  return NextResponse.json({ user });
 }

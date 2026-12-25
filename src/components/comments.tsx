@@ -9,7 +9,15 @@ type Comment = {
   parentId?: string;
   createdAt: string;
 };
-export function Comments({ postId, initial }: { postId: string; initial: Comment[] }) {
+export function Comments({
+  postId,
+  initial,
+  authors = {},
+}: {
+  postId: string;
+  initial: Comment[];
+  authors?: Record<string, string>;
+}) {
   const [comments, setComments] = useState(initial);
   const [text, setText] = useState("");
   const [reply, setReply] = useState<string | null>(null);
@@ -58,7 +66,11 @@ export function Comments({ postId, initial }: { postId: string; initial: Comment
         >
           <div className="rounded-lg border border-white/10 bg-zinc-900/50 p-3">
             <p className="text-xs text-zinc-500">
-              u/{c.authorId.slice(-8)} · {new Date(c.createdAt).toLocaleDateString()}
+              Commented by{" "}
+              <a href={`/profile/${c.authorId}`} className="hover:text-indigo-300">
+                u/{authors[c.authorId] || "member"}
+              </a>{" "}
+              · {new Date(c.createdAt).toLocaleDateString()}
             </p>
             <p className="mt-2 text-sm whitespace-pre-wrap text-zinc-200">{c.content}</p>
             <div className="mt-2 flex gap-3">

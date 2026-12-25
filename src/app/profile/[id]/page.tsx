@@ -22,9 +22,17 @@ export default async function Profile({ params }: { params: Promise<{ id: string
       <main className="mx-auto max-w-3xl px-4 py-8">
         <section className="rounded-xl border border-white/10 bg-zinc-900/50 p-6">
           <div className="flex items-center gap-4">
-            <div className="grid h-14 w-14 place-items-center rounded-full bg-indigo-500 text-xl font-bold">
-              {username.slice(0, 1).toUpperCase()}
-            </div>
+            {user?.avatar ? (
+              <img
+                src={user.avatar}
+                alt={`${username}'s Clerk avatar`}
+                className="h-14 w-14 rounded-full object-cover"
+              />
+            ) : (
+              <div className="grid h-14 w-14 place-items-center rounded-full bg-indigo-500 text-xl font-bold">
+                {username.slice(0, 1).toUpperCase()}
+              </div>
+            )}
             <div>
               <h1 className="text-xl font-bold">u/{username}</h1>
               <p className="text-sm text-zinc-500">

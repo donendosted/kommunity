@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { connectDB } from "@/lib/db";
 import { Post } from "@/models/Post";
+import { User } from "@/models/User";
 import { PostCard } from "@/components/post-card";
 import { ForumNav } from "./_components/forum-nav";
 type FeedPost = {
@@ -32,6 +33,8 @@ export default async function Forum({
     Post.countDocuments(),
   ]);
   const posts = JSON.parse(JSON.stringify(docs)) as FeedPost[];
+  const users = await User.find({ clerkId: { $in: posts.map((post) => post.authorId) } }).lean();
+  const names = new Map(users.map((user) => [user.clerkId, user.username]));
   return (
     <>
       <ForumNav />
@@ -74,7 +77,12 @@ export default async function Forum({
             </nav>
             <div className="space-y-3">
               {posts.length ? (
-                posts.map((post) => <PostCard key={post._id} post={post} />)
+                posts.map((post) => (
+                  <PostCard
+                    key={post._id}
+                    post={{ ...post, authorName: names.get(post.authorId) }}
+                  />
+                ))
               ) : (
                 <div className="rounded-xl border border-dashed border-white/15 p-12 text-center text-zinc-500">
                   No discussions yet. Be the first to start one.

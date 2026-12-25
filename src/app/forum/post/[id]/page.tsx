@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { connectDB } from "@/lib/db";
 import { Post } from "@/models/Post";
 import { Comment } from "@/models/Comment";
+import { User } from "@/models/User";
 import { ForumHeader } from "@/components/forum-header";
 import { VoteButtons } from "@/components/vote-buttons";
 import { Comments } from "@/components/comments";
@@ -13,6 +14,10 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
   const post = await Post.findById(id).lean();
   if (!post) notFound();
   const comments = await Comment.find({ postId: id }).sort({ createdAt: 1 }).lean();
+  const users = await User.find({
+    clerkId: { $in: [post.authorId, ...comments.map((comment) => comment.authorId)] },
+  }).lean();
+  const authors = Object.fromEntries(users.map((user) => [user.clerkId, user.username]));
   const p = JSON.parse(JSON.stringify(post));
   const cs = JSON.parse(JSON.stringify(comments));
   return (
@@ -24,7 +29,11 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
             <VoteButtons postId={p._id} initialScore={p.score} />
             <div className="min-w-0 flex-1">
               <p className="text-sm text-zinc-500">
-                Posted by u/{p.authorId.slice(-8)} · {new Date(p.createdAt).toLocaleString()}
+                Posted by{" "}
+                <a href={`/profile/${p.authorId}`} className="hover:text-indigo-300">
+                  u/{authors[p.authorId] || "member"}
+                </a>{" "}
+                · {new Date(p.createdAt).toLocaleString()}
               </p>
               <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{p.title}</h1>
               {p.flairs?.length ? (
@@ -54,7 +63,7 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
             </div>
           </div>
         </article>
-        <Comments postId={p._id} initial={cs} />
+        <Comments postId={p._id} initial={cs} authors={authors} />
       </main>
     </>
   );

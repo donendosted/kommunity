@@ -9,6 +9,7 @@ export function PostCard({
     title: string;
     content: string;
     authorId: string;
+    authorName?: string;
     flairs?: string[];
     createdAt: string;
     score: number;
@@ -25,7 +26,7 @@ export function PostCard({
           <div className="mb-2 text-xs text-zinc-500">
             Posted by{" "}
             <Link href={`/profile/${post.authorId}`} className="hover:text-indigo-300">
-              u/{post.authorId.slice(-8)}
+              u/{post.authorName || "member"}
             </Link>{" "}
             · {new Date(post.createdAt).toLocaleDateString()}
           </div>
