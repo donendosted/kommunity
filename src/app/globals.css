@@ -1,6 +1,50 @@
 @import "tailwindcss";
-:root { --background: #09090b; --foreground: #f4f4f5; }
-* { box-sizing: border-box; } html { background: var(--background); }
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: Arial, Helvetica, sans-serif; }
-button, input, textarea { font: inherit; }
-.prose-content p { margin: .75rem 0; }.prose-content ul, .prose-content ol { margin: .75rem 0; padding-left: 1.5rem; }.prose-content ul { list-style: disc; }.prose-content ol { list-style: decimal; }.prose-content a { color: #a5b4fc; text-decoration: underline; }.prose-content h2 { font-size: 1.4rem; font-weight: 700; margin: 1rem 0 .5rem; }.prose-content h3 { font-size: 1.2rem; font-weight: 700; margin: 1rem 0 .5rem; }
+:root {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--background);
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+.prose-content p {
+  margin: 0.75rem 0;
+}
+.prose-content ul,
+.prose-content ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+}
+.prose-content ul {
+  list-style: disc;
+}
+.prose-content ol {
+  list-style: decimal;
+}
+.prose-content a {
+  color: #a5b4fc;
+  text-decoration: underline;
+}
+.prose-content h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+}
+.prose-content h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+}
