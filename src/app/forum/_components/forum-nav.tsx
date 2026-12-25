@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { SignInButton, UserButton, useUser } from "@clerk/nextjs";
+import { SignInButton, UserAvatar, useUser } from "@clerk/nextjs";
 import { LogIn, MessageCircle, Search } from "lucide-react";
 
 export function ForumNav() {
-  const { isLoaded, isSignedIn } = useUser();
+  const { isLoaded, isSignedIn, user } = useUser();
   return (
     <header className="sticky top-0 z-20 border-b border-white/10 bg-zinc-950/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4">
@@ -24,7 +24,13 @@ export function ForumNav() {
         <div className="ml-auto">
           {isLoaded &&
             (isSignedIn ? (
-              <UserButton appearance={{ elements: { avatarBox: "h-8 w-8" } }} />
+              <Link
+                href={`/profile/${user?.id}`}
+                aria-label="Open your profile"
+                className="block rounded-full ring-offset-2 ring-offset-zinc-950 hover:ring-2 hover:ring-indigo-400"
+              >
+                <UserAvatar appearance={{ elements: { avatarBox: "h-8 w-8" } }} />
+              </Link>
             ) : (
               <SignInButton mode="modal">
                 <button className="inline-flex items-center gap-2 rounded-lg bg-indigo-500 px-3 py-2 text-sm font-medium">
