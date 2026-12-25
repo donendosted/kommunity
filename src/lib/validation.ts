@@ -3,7 +3,7 @@ export const postSchema = z.object({
   title: z.string().trim().min(3).max(180),
   content: z.string().min(1).max(50000),
   flairs: z
-    .array(z.enum(["Name", "Logo", "Name and Logo", "Feedback"]))
+    .array(z.enum(["Name", "Logo", "Feedback"]))
     .max(4)
     .default([]),
   images: z

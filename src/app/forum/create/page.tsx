@@ -92,7 +92,7 @@ export default function CreatePost() {
               onChange={(e) => setTitle(e.target.value)}
               required
               maxLength={180}
-              placeholder="What would you like to discuss?"
+              placeholder="What's in your mind today'?"
               className="mt-2 w-full rounded-lg border border-white/10 bg-zinc-900 p-3 text-white outline-none focus:border-indigo-400"
             />
           </label>
