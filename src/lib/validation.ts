@@ -2,7 +2,10 @@ import { z } from "zod";
 export const postSchema = z.object({
   title: z.string().trim().min(3).max(180),
   content: z.string().min(1).max(50000),
-  flair: z.string().trim().max(40).optional().default(""),
+  flairs: z
+    .array(z.enum(["Name", "Logo", "Name and Logo", "Feedback"]))
+    .max(4)
+    .default([]),
   images: z
     .array(z.object({ url: z.url(), publicId: z.string() }))
     .max(6)

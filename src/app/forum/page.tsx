@@ -9,7 +9,7 @@ type FeedPost = {
   title: string;
   content: string;
   authorId: string;
-  flair?: string;
+  flairs?: string[];
   createdAt: string;
   score: number;
   commentCount: number;

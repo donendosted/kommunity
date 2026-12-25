@@ -13,8 +13,8 @@ export default function CreatePost() {
   const { openSignIn } = useClerk();
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
-  const [flair, setFlair] = useState("");
-  const [flairs, setFlairs] = useState<{ _id: string; name: string }[]>([]);
+  const [flairs, setFlairs] = useState<string[]>([]);
+  const [availableFlairs, setAvailableFlairs] = useState<string[]>([]);
   const [images, setImages] = useState<Uploaded[]>([]);
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -24,7 +24,7 @@ export default function CreatePost() {
   useEffect(() => {
     fetch("/api/flairs")
       .then((r) => r.json())
-      .then((d) => setFlairs(d.flairs || []));
+      .then((d) => setAvailableFlairs(d.flairs || []));
   }, []);
   async function upload(files: FileList | null) {
     if (!files) return;
@@ -67,7 +67,7 @@ export default function CreatePost() {
     const res = await fetch("/api/posts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, content, flair, images }),
+      body: JSON.stringify({ title, content, flairs, images }),
     });
     const data = await res.json();
     if (!res.ok) {
@@ -96,21 +96,33 @@ export default function CreatePost() {
               className="mt-2 w-full rounded-lg border border-white/10 bg-zinc-900 p-3 text-white outline-none focus:border-indigo-400"
             />
           </label>
-          <label className="block text-sm font-medium">
-            Flair <span className="text-zinc-500">(optional)</span>
-            <select
-              value={flair}
-              onChange={(e) => setFlair(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-white/10 bg-zinc-900 p-3 text-white outline-none focus:border-indigo-400"
-            >
-              <option value="">No flair</option>
-              {flairs.map((item) => (
-                <option key={item._id} value={item.name}>
-                  {item.name}
-                </option>
+          <fieldset>
+            <legend className="text-sm font-medium">
+              Flairs <span className="text-zinc-500">(optional — choose any)</span>
+            </legend>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {availableFlairs.map((item) => (
+                <label
+                  key={item}
+                  className={`cursor-pointer rounded-full border px-3 py-1.5 text-sm ${flairs.includes(item) ? "border-indigo-400 bg-indigo-400/15 text-indigo-200" : "border-white/10 text-zinc-400"}`}
+                >
+                  <input
+                    type="checkbox"
+                    className="sr-only"
+                    checked={flairs.includes(item)}
+                    onChange={() =>
+                      setFlairs((current) =>
+                        current.includes(item)
+                          ? current.filter((value) => value !== item)
+                          : [...current, item],
+                      )
+                    }
+                  />
+                  {item}
+                </label>
               ))}
-            </select>
-          </label>
+            </div>
+          </fieldset>
           <div>
             <p className="mb-2 text-sm font-medium">Your post</p>
             <PostEditor value={content} onChange={setContent} />

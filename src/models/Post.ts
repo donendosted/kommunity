@@ -6,7 +6,7 @@ const PostSchema = new Schema(
     content: { type: String, required: true },
     authorId: { type: String, required: true, index: true },
     images: [ImageSchema],
-    flair: { type: String, maxlength: 40 },
+    flairs: { type: [String], enum: ["Name", "Logo", "Name and Logo", "Feedback"], default: [] },
     score: { type: Number, default: 0 },
     commentCount: { type: Number, default: 0 },
   },

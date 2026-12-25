@@ -9,7 +9,7 @@ export function PostCard({
     title: string;
     content: string;
     authorId: string;
-    flair?: string;
+    flairs?: string[];
     createdAt: string;
     score: number;
     commentCount: number;
@@ -34,11 +34,18 @@ export function PostCard({
               {post.title}
             </h2>
           </Link>
-          {post.flair && (
-            <span className="mt-2 inline-block rounded-full bg-indigo-400/10 px-2 py-0.5 text-xs text-indigo-300">
-              {post.flair}
-            </span>
-          )}
+          {post.flairs?.length ? (
+            <div className="mt-2 flex flex-wrap gap-1">
+              {post.flairs.map((flair) => (
+                <span
+                  key={flair}
+                  className="rounded-full bg-indigo-400/10 px-2 py-0.5 text-xs text-indigo-300"
+                >
+                  {flair}
+                </span>
+              ))}
+            </div>
+          ) : null}
           <p className="mt-3 line-clamp-2 text-sm leading-6 text-zinc-400">{text}</p>
           {post.images?.[0] && (
             <img

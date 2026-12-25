@@ -27,11 +27,18 @@ export default async function PostPage({ params }: { params: Promise<{ id: strin
                 Posted by u/{p.authorId.slice(-8)} · {new Date(p.createdAt).toLocaleString()}
               </p>
               <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{p.title}</h1>
-              {p.flair && (
-                <span className="mt-3 inline-block rounded-full bg-indigo-400/10 px-2 py-1 text-xs text-indigo-300">
-                  {p.flair}
-                </span>
-              )}
+              {p.flairs?.length ? (
+                <div className="mt-3 flex flex-wrap gap-1">
+                  {p.flairs.map((flair: string) => (
+                    <span
+                      key={flair}
+                      className="rounded-full bg-indigo-400/10 px-2 py-1 text-xs text-indigo-300"
+                    >
+                      {flair}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
               <div
                 className="prose-content mt-5 leading-7 text-zinc-300"
                 dangerouslySetInnerHTML={{ __html: p.content }}
